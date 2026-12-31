@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>刘昇彦小卡图鉴</title>
+<style>
+  :root{--bg:#f7f9fc;--surface:#fff;--surface2:#e3ebf3;--text:#17364f;--dim:#7a8a99;--border:#e0e8f0;--accent:#5c8cae;--accent-dark:#4a7ca3;--gold:#9a6b00;--pink:#b83a6e;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit}
+  .wrap{max-width:64rem;margin:0 auto;padding:0 16px 110px}
+  /* 密码门 */
+  #lock{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .lock-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 26px;text-align:center;box-shadow:0 8px 30px rgba(30,60,90,.08)}
+  .lock-card h1{margin:0;font-size:22px;color:#4a3826;font-family:"Noto Serif SC","Songti SC",serif}
+  .lock-card .sub{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.7}
+  .lock-card input{width:100%;margin-top:22px;padding:12px 16px;border:1px solid var(--border);border-radius:999px;text-align:center;font-size:18px;letter-spacing:.35em;outline:none}
+  .lock-card input:focus{border-color:var(--accent)}
+  .lock-card button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:700}
+  .lock-card button:disabled{opacity:.55}
+  #lockError{min-height:20px;margin:10px 0 0;font-size:13px;color:var(--pink)}
+  /* 头部 */
+  header{padding-top:20px}
+  .title-row{display:flex;align-items:flex-start;gap:12px}
+  h1.main{margin:0;font-size:20px;line-height:1.3;color:#4a3826;white-space:nowrap}
+  .subtitle{margin:4px 0 0;font-size:12px;color:var(--dim)}
+  .credit{margin:2px 0 0;font-size:11px;color:var(--dim)}
+  .doll{margin-left:auto;width:84px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+  .doll::before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#fdf0cd,#d9eefd);box-shadow:inset 0 0 0 1px #cfe0ee}
+  .doll img{position:relative;height:64px;width:auto}
+  .stats{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--dim)}
+  .stats b{font-size:13px}
+  .stats .sp{margin-left:auto}
+  .progress{margin-top:8px;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
+  .progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#9dbfd8,var(--accent));transition:width .5s}
+  /* 筛选 */
+  .search{width:100%;margin-top:14px;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:13px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid var(--border);background:#fff;color:#41576b;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+  .chip.on{background:var(--accent);border-color:transparent;color:#fff}
+  .seg{display:flex;gap:2px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:4px}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap}
+  .seg button.on{background:var(--accent);color:#fff}
+  .panel{margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;display:none}
+  .panel.open{display:block}
+  .panel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .panel .row:first-child{margin-top:0}
+  .panel .lab{font-size:12px;color:var(--dim);width:64px;flex:none}
+  .panel select{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;color:#41576b}
+  /* 索引 */
+  .index-grid{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:640px){.index-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:1024px){.index-grid{grid-template-columns:repeat(6,1fr)}}
+  .index-cell{min-height:72px;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .index-cell.on{border-color:var(--accent);background:#dff1ff}
+  .index-cell .n{font-size:12px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .index-cell.on .n{color:var(--accent-dark)}
+  .index-cell .c{font-size:11px;color:var(--dim)}
+  .index-cell .d{font-size:10px;color:#a3b2c0}
+  .notice{margin-top:12px;background:var(--surface2);border-radius:12px;padding:10px 16px;font-size:14px;display:none}
+  .count-line{margin:16px 0 0;font-size:12px;color:var(--dim)}
+  /* 卡面网格 */
+  .grid{margin-top:16px;display:grid;gap:8px}
+  .grid.c2{grid-template-columns:repeat(2,1fr)} .grid.c3{grid-template-columns:repeat(3,1fr)} .grid.c4{grid-template-columns:repeat(4,1fr)}
+  @media(min-width:640px){.grid.c2{grid-template-columns:repeat(3,1fr)}.grid.c3{grid-template-columns:repeat(4,1fr)}.grid.c4{grid-template-columns:repeat(5,1fr)}}
+  @media(min-width:1024px){.grid.c2{grid-template-columns:repeat(4,1fr)}.grid.c3{grid-template-columns:repeat(5,1fr)}.grid.c4{grid-template-columns:repeat(6,1fr)}}
+  .tile{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(30,60,90,.08)}
+  .tile .ph{position:relative;width:100%;background:var(--surface2);aspect-ratio:55/85;border:0;padding:0;display:block}
+  .tile .ph.land{aspect-ratio:85/55}.tile .ph.square{aspect-ratio:1}
+  .tile .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tile .ph img.contain{object-fit:contain}
+  .tile .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#41576b;font-size:13px;font-weight:700}
+  .tile .empty span{border:1px dashed #b9c9d8;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:400;color:var(--dim)}
+  .badge{position:absolute;border-radius:999px;background:rgba(255,255,255,.92);padding:3px 8px;font-size:11px;font-weight:600;line-height:1;color:var(--accent-dark)}
+  .badge.bl{left:8px;bottom:8px}.badge.br{right:8px;bottom:8px}
+  .badge.pending{left:8px;top:8px;background:rgba(255,228,239,.95);color:var(--pink)}
+  .tile h2{margin:0;padding:8px 10px 0;font-size:12px;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile .acts{display:flex;gap:6px;padding:6px 10px 10px}
+  .tile .acts button{flex:1;border-radius:999px;padding:6px 4px;font-size:11px;line-height:1;white-space:nowrap;border:1px solid transparent;opacity:.75}
+  .tile .acts .own{background:#fff3d6;color:var(--gold)}
+  .tile .acts .want{background:#ffe4ef;color:var(--pink)}
+  .tile .acts button.on{opacity:1;font-weight:700}
+  .tile .acts .own.on{border-color:#e0b84f}.tile .acts .want.on{border-color:#ef9dbc}
+  .more{display:block;margin:20px auto 0;border:1px solid var(--border);background:#fff;border-radius:999px;padding:10px 24px;font-size:14px;font-weight:600}
+  /* 底部索引跳转 */
+  .bottom-nav{margin-top:32px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .bottom-nav .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+  .bottom-nav select{flex:1;min-width:176px;border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:14px}
+  .bottom-nav .pair{display:flex;gap:8px;margin-top:12px}
+  .bottom-nav .pair button{flex:1;min-width:0;border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;text-align:left}
+  .bottom-nav .pair button:last-child{text-align:right}
+  .bottom-nav .pair button:disabled{opacity:.4}
+  .bottom-nav .pair small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+  .bottom-nav .pair span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 参考图鉴 */
+  .templates{margin-top:40px}
+  .templates h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;margin:0}
+  .templates p{margin:2px 0 0;font-size:14px;color:var(--dim);line-height:1.7}
+  .tpl-grid{margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.tpl-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1024px){.tpl-grid{grid-template-columns:repeat(4,1fr)}}
+  .tpl{border:1px solid var(--border);background:#fff;border-radius:var(--radius);overflow:hidden;padding:0;text-align:left}
+  .tpl img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:var(--surface2)}
+  .tpl span{display:block;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.4}
+  .foot-note{margin-top:32px;text-align:center;font-size:12px;line-height:1.8;color:var(--dim)}
+  footer{margin-top:24px;border-top:1px solid var(--border);padding-top:16px;text-align:center;font-size:12px;color:var(--dim);line-height:1.9}
+  footer .tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+  /* 详情弹窗 */
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(23,54,79,.45);display:none;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+  @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:24px}}
+  .sheet .head{display:flex;gap:12px;align-items:flex-start}
+  .sheet h2{margin:0;flex:1;font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;line-height:1.4}
+  .sheet .close{flex:none;border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px}
+  .sheet .big{margin:16px auto 0;max-width:340px}
+  .sheet .big img{width:100%;border-radius:14px;display:block;background:var(--surface2)}
+  .sheet .big .empty{aspect-ratio:55/85;border-radius:14px;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--dim)}
+  .sheet .side-row{display:flex;gap:8px;max-width:340px;margin:12px auto 0}
+  .sheet .side-row button{flex:1;border:1px solid var(--border);background:#fff;border-radius:999px;padding:10px;font-size:14px;font-weight:600}
+  .sheet .side-row button.on{background:var(--accent);border-color:transparent;color:#fff}
+  .sheet .dl{display:block;width:100%;max-width:340px;margin:8px auto 0;border:1px solid var(--border);background:#fff;border-radius:999px;padding:10px;font-size:14px}
+  .sheet .status-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .sheet .status-row button{flex:1;min-width:70px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:10px 6px;font-size:14px;color:var(--dim)}
+  .sheet .status-row button.on-own{background:#fff3d6;border-color:#e0b84f;color:var(--gold);font-weight:700}
+  .sheet .status-row button.on-want{background:#ffe4ef;border-color:#ef9dbc;color:var(--pink);font-weight:700}
+  .sheet .status-row button.on-other{background:#dff1ff;border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+  .info{margin-top:16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px}
+  .info .r{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .info .r:last-child{border-bottom:0}
+  .info .k{width:72px;flex:none;color:var(--dim)}
+  .info .v{flex:1;word-break:break-word;white-space:pre-wrap}
+  .info a{color:var(--accent-dark)}
+  .tpl-view img{width:100%;border-radius:14px;display:block}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form class="lock-card" id="lockForm">
+    <h1>刘昇彦小卡图鉴</h1>
+    <p class="sub">EVNNE · AND2BLE 单人特典收藏册<br>晨希制作，仅供真爱群内部交流</p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="访问密码" placeholder="请输入密码">
+    <button id="unlockBtn" type="submit">进入图鉴</button>
+    <p id="lockError" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <main class="wrap">
+    <header>
+      <div class="title-row">
+        <div>
+          <h1 class="main">刘昇彦小卡图鉴</h1>
+          <p class="subtitle">EVNNE · AND2BLE 单人特典收藏册</p>
+          <p class="credit">晨希制作，仅供真爱群内部交流</p>
+        </div>
+        <span class="doll"><img id="dollImg" alt="波隆和巨橡"></span>
+      </div>
+      <p class="stats" id="stats"></p>
+      <div class="progress" role="progressbar" aria-label="收藏完成度" aria-valuemin="0" aria-valuemax="100" id="progressBar"><div id="progressFill" style="width:0%"></div></div>
+    </header>
+
+    <section aria-label="搜索与筛选">
+      <input class="search" id="search" type="search" aria-label="搜索卡名、专辑、渠道" placeholder="搜卡名 / 专辑 / 渠道，如 makestar">
+      <div class="chips" id="eraChips"></div>
+      <div class="chips">
+        <div class="seg" role="group" aria-label="排序方式">
+          <button type="button" id="sortTime" class="on">按时期排</button>
+          <button type="button" id="sortRecent">按最新入图鉴</button>
+        </div>
+        <div class="seg" role="group" aria-label="每行列数" id="colSeg">
+          <button type="button" data-cols="2">2列</button>
+          <button type="button" data-cols="3">3列</button>
+          <button type="button" data-cols="4">4列</button>
+        </div>
+        <button type="button" class="chip" id="copyWishlist">复制收卡清单</button>
+      </div>
+      <div class="panel" id="filterPanel">
+        <div class="row"><span class="lab">标记</span><span id="statusChips"></span></div>
+        <div class="row"><span class="lab">种类</span><select id="kindSel" aria-label="按种类筛选"></select>
+          <span class="lab" style="width:auto">卡图</span><select id="photoSel" aria-label="按卡图筛选">
+            <option value="all">全部</option><option value="with">有图</option><option value="without">无图待补</option><option value="double">双面卡</option>
+          </select></div>
+        <div class="row"><span class="lab">类型</span><select id="typeSel" aria-label="按类型筛选"></select>
+          <button type="button" class="chip" id="pendingChip" aria-pressed="false">只看待核对</button></div>
+      </div>
+      <div id="indexArea"></div>
+    </section>
+
+    <p class="notice" id="notice" role="status"></p>
+    <div id="listTop"></div>
+    <p class="count-line" id="countLine" role="status"></p>
+    <section class="grid c4" id="grid" aria-label="小卡列表"></section>
+    <button type="button" class="more hidden" id="moreBtn"></button>
+
+    <nav class="bottom-nav" aria-label="索引跳转" id="bottomNav"></nav>
+
+    <section class="templates" aria-label="参考图鉴">
+      <h2>参考图鉴（22 张模板）</h2>
+      <p>点开可放大对照卡面。单人卡已逐项录入（双人/多人/团体卡不录）；真双面卡标「双面」徽标、正反面同条目展示，普通卡背不单独标记，详情页可翻面看背面。</p>
+      <div class="tpl-grid" id="tplGrid"></div>
+    </section>
+
+    <p class="foot-note">你的「已拥有 / 想要」标记只保存在这台设备的浏览器里，不会上传，也不会影响别人。换手机或清浏览器数据前，记得在下面导出标记备份。</p>
+    <footer>
+      <div class="tools">
+        <button type="button" class="chip" id="exportMarks">导出我的标记</button>
+        <button type="button" class="chip" id="importMarksBtn">导入标记</button>
+        <input type="file" id="importMarks" accept="application/json" class="hidden" aria-label="导入标记文件">
+        <button type="button" class="chip" id="lockAgain">锁定图鉴</button>
+      </div>
+      晨希制作，仅供真爱群内部交流<br>
+      <span id="genLine"></span>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const ERA_LABEL = { boysplanet: "Boys Planet", evnne: "EVNNE", and2ble: "AND2BLE", other: "其他时期" };
+const STATUS_LABEL = { unmarked: "未标记", owned: "已拥有", wanted: "想要", not_owned: "未拥有" };
+const MARKS_KEY = "seungeon-catalog-marks-v1";
+const COLS_KEY = "seungeon-catalog-columns-v1";
+
+let cryptoKey = null;
+let DATA = null;
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(MARKS_KEY) || "{}") || {}; } catch { marks = {}; }
+const state = { era: "all", status: "all", kind: "all", type: "all", photo: "all", pending: false,
+  group: "all", search: "", sort: "time", limit: 120, indexOpen: false, filterOpen: false,
+  cols: [2,3].includes(Number(localStorage.getItem(COLS_KEY))) ? Number(localStorage.getItem(COLS_KEY)) : 4 };
+let visibleCards = [];
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function statusOf(card){ return marks[card.seedKey] || "unmarked"; }
+function saveMarks(){ try { localStorage.setItem(MARKS_KEY, JSON.stringify(marks)); } catch {} }
+function notice(msg){ const n = $("#notice"); n.textContent = msg; n.style.display = msg ? "block" : "none"; }
+
+/* ---------- 解密 ---------- */
+async function deriveKey(password, saltB64, iterations){
+  const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function decryptBytes(buf){
+  const nonce = buf.slice(0, 12);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce }, cryptoKey, buf.slice(12));
+  return new Uint8Array(plain);
+}
+const urlCache = new Map();
+function imageUrl(path, mime){
+  if (!urlCache.has(path)) {
+    urlCache.set(path, (async () => {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error("load fail");
+      const bytes = await decryptBytes(await res.arrayBuffer());
+      return URL.createObjectURL(new Blob([bytes], { type: mime || "image/jpeg" }));
+    })());
+  }
+  return urlCache.get(path);
+}
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const img = e.target;
+    io.unobserve(img);
+    imageUrl(img.dataset.enc, img.dataset.mime).then((u) => { img.src = u; }).catch(() => {});
+  }
+}, { rootMargin: "600px" });
+function watchImages(root){ root.querySelectorAll("img[data-enc]").forEach((img) => io.observe(img)); }
+
+async function unlock(password){
+  const cfg = await (await fetch("config.json")).json();
+  cryptoKey = await deriveKey(password, cfg.salt, cfg.iterations);
+  const res = await fetch("data.bin");
+  if (!res.ok) throw new Error("data missing");
+  const bytes = await decryptBytes(await res.arrayBuffer());
+  DATA = JSON.parse(new TextDecoder().decode(bytes));
+  sessionStorage.setItem("seungeon-catalog-pw", password);
+  $("#lock").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  initApp();
+}
+$("#lockForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const btn = $("#unlockBtn");
+  btn.disabled = true; btn.textContent = "打开中…"; $("#lockError").textContent = "";
+  try { await unlock($("#pw").value.trim()); }
+  catch { $("#lockError").textContent = "密码不对，再试一次"; btn.disabled = false; btn.textContent = "进入图鉴"; }
+});
+
+/* ---------- 索引排序 ---------- */
+const PENDING_GROUPS = new Set(["待核对（小红书存档）", "EVNNE（待核对）", "待核对", "未填专辑/活动"]);
+function groupRank(name){
+  const order = DATA.groupOrder;
+  const i = order.indexOf(name);
+  if (i !== -1) return PENDING_GROUPS.has(name) ? 10000 + i : i;
+  return 5000;
+}
+function compareGroups(a, b){ return groupRank(a) - groupRank(b) || a.localeCompare(b); }
+function groups(){
+  const map = new Map();
+  for (const c of DATA.cards) {
+    if (state.era !== "all" && c.era !== state.era) continue;
+    const cur = map.get(c.group) || { name: c.group, total: 0, owned: 0 };
+    cur.total += 1;
+    if (statusOf(c) === "owned") cur.owned += 1;
+    map.set(c.group, cur);
+  }
+  for (const name of DATA.customIndexes || []) if (!map.has(name)) map.set(name, { name, total: 0, owned: 0 });
+  return [...map.values()].sort((a, b) => compareGroups(a.name, b.name));
+}
+function isPending(c){ return c.name.includes("待核对") || c.versionNote.includes("待核对") || c.notes.includes("待核对"); }
+
+function computeVisible(){
+  const q = state.search.trim().toLowerCase();
+  const filtered = DATA.cards.filter((c) => {
+    if (state.era !== "all" && c.era !== state.era) return false;
+    if (state.status !== "all" && statusOf(c) !== state.status) return false;
+    if (state.type !== "all" && c.cardType !== state.type) return false;
+    if (state.group !== "all" && c.group !== state.group) return false;
+    if (state.photo === "with" && !c.front) return false;
+    if (state.photo === "without" && c.front) return false;
+    if (state.photo === "double" && !c.doubleSided) return false;
+    if (state.kind !== "all" && c.itemKind !== state.kind) return false;
+    if (state.pending && !isPending(c)) return false;
+    if (!q) return true;
+    return [c.name, c.album, c.indexName, c.group, c.channel, c.cardType, c.itemKind, c.versionNote, c.notes, ERA_LABEL[c.era], c.doubleSided ? "双面卡" : ""]
+      .join(" ").toLowerCase().includes(q);
+  });
+  return filtered.sort((a, b) => state.sort === "recent"
+    ? (b.createdAt - a.createdAt) || (b.id - a.id)
+    : compareGroups(a.group, b.group) || (a.id - b.id));
+}
+
+/* ---------- 渲染 ---------- */
+function renderStats(){
+  const total = DATA.cards.length;
+  const owned = DATA.cards.filter((c) => statusOf(c) === "owned").length;
+  const wanted = DATA.cards.filter((c) => statusOf(c) === "wanted").length;
+  const pct = total ? Math.round((owned / total) * 100) : 0;
+  $("#stats").innerHTML =
+    `<span>总数 <b>${total}</b></span><span>已拥有 <b style="color:var(--gold)">${owned}</b></span>` +
+    `<span>想要 <b style="color:var(--pink)">${wanted}</b></span>` +
+    `<span class="sp">完成度 <b style="color:var(--accent-dark)">${pct}%</b></span>`;
+  $("#progressFill").style.width = pct + "%";
+  $("#progressBar").setAttribute("aria-valuenow", pct);
+}
+function chip(label, active, onclick, aria){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (active ? " on" : ""); b.textContent = label;
+  if (aria) b.setAttribute("aria-label", aria);
+  b.setAttribute("aria-pressed", active ? "true" : "false");
+  b.addEventListener("click", onclick);
+  return b;
+}
+function resetLimit(){ state.limit = 120; }
+function renderChips(){
+  const eraBox = $("#eraChips"); eraBox.innerHTML = "";
+  for (const era of ["all", "boysplanet", "evnne", "and2ble"]) {
+    const count = era === "all" ? DATA.cards.length : DATA.cards.filter((c) => c.era === era).length;
+    eraBox.appendChild(chip(era === "all" ? "全部" : ERA_LABEL[era], state.era === era, () => {
+      state.era = era; state.group = "all"; resetLimit(); renderAll();
+    }, `${era === "all" ? "全部时期" : ERA_LABEL[era]}，共 ${count} 张`));
+  }
+  const wanted = DATA.cards.filter((c) => statusOf(c) === "wanted").length;
+  eraBox.appendChild(chip("想要", state.status === "wanted", () => {
+    state.status = state.status === "wanted" ? "all" : "wanted"; resetLimit(); renderAll();
+  }, `只看想要，共 ${wanted} 张`));
+  const filterActive = state.pending || state.kind !== "all" || state.type !== "all" || state.photo !== "all" ||
+    (state.status !== "all" && state.status !== "wanted");
+  eraBox.appendChild(chip(`筛选 ${state.filterOpen ? "▴" : "▾"}`, state.filterOpen || filterActive, () => {
+    state.filterOpen = !state.filterOpen; renderAll();
+  }, state.filterOpen ? "收起筛选" : "展开筛选"));
+  $("#filterPanel").classList.toggle("open", state.filterOpen);
+
+  const stBox = $("#statusChips"); stBox.innerHTML = "";
+  const stWrap = document.createElement("span");
+  stWrap.style.cssText = "display:inline-flex;flex-wrap:wrap;gap:8px";
+  for (const s of ["all", "owned", "wanted", "not_owned", "unmarked"]) {
+    stWrap.appendChild(chip(s === "all" ? "全部" : STATUS_LABEL[s], state.status === s, () => {
+      state.status = s; resetLimit(); renderAll();
+    }));
+  }
+  stBox.replaceWith(stWrap); stWrap.id = "statusChips";
+  $("#pendingChip").classList.toggle("on", state.pending);
+  $("#pendingChip").setAttribute("aria-pressed", state.pending ? "true" : "false");
+  $("#sortTime").classList.toggle("on", state.sort === "time");
+  $("#sortRecent").classList.toggle("on", state.sort === "recent");
+  document.querySelectorAll("#colSeg button").forEach((b) =>
+    b.classList.toggle("on", Number(b.dataset.cols) === state.cols));
+}
+function renderIndex(){
+  const area = $("#indexArea"); area.innerHTML = "";
+  const gs = groups();
+  const allTotal = gs.reduce((n, g) => n + g.total, 0);
+  const allOwned = gs.reduce((n, g) => n + g.owned, 0);
+  if (!state.indexOpen) {
+    const row = document.createElement("div"); row.className = "chips";
+    const cur = state.group === "all" ? { name: "全部专辑/活动", total: allTotal, owned: allOwned }
+      : (gs.find((g) => g.name === state.group) || { name: state.group, total: 0, owned: 0 });
+    const curBtn = chip(`${cur.name} ${cur.owned} / ${cur.total}`, true, () => { state.indexOpen = true; renderIndex(); },
+      `当前索引 ${cur.name}，点开选择其它索引`);
+    row.appendChild(curBtn);
+    row.appendChild(chip("展开全部 ▾", false, () => { state.indexOpen = true; renderIndex(); }, "展开全部索引"));
+    area.appendChild(row);
+    return;
+  }
+  const grid = document.createElement("div"); grid.className = "index-grid";
+  const cells = [{ name: "all", label: "全部专辑/活动", total: allTotal, owned: allOwned },
+    ...gs.map((g) => ({ name: g.name, label: g.name, total: g.total, owned: g.owned }))];
+  for (const g of cells) {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "index-cell" + (state.group === g.name ? " on" : "");
+    cell.setAttribute("aria-pressed", state.group === g.name ? "true" : "false");
+    cell.innerHTML = `<span class="n">${esc(g.label)}</span><span class="c">${g.owned} / ${g.total}</span>` +
+      (DATA.groupTime[g.name] ? `<span class="d">${esc(DATA.groupTime[g.name])}</span>` : "");
+    cell.addEventListener("click", () => {
+      state.group = (g.name === "all" || state.group === g.name) ? "all" : g.name;
+      state.indexOpen = false; resetLimit(); renderAll();
+    });
+    grid.appendChild(cell);
+  }
+  area.appendChild(grid);
+}
+function tileHtml(card){
+  const st = statusOf(card);
+  const phCls = card.landscape ? "ph land" : card.itemKind === "杯垫" ? "ph square" : "ph";
+  const contain = card.landscape || card.itemKind !== "小卡" || card.name.includes("拍立得");
+  const img = card.front
+    ? `<img data-enc="${esc(card.front.path)}" data-mime="${esc(card.front.mime)}" alt="${esc(card.name)} 卡面" class="${contain ? "contain" : ""}">`
+    : `<span class="empty">${esc(ERA_LABEL[card.era])}<span>待补卡图</span></span>`;
+  return `<article class="tile">
+    <button type="button" class="${phCls}" data-open="${card.id}" aria-label="查看 ${esc(card.name)}">
+      ${img}
+      <span class="badge bl">${esc(card.itemKind)}</span>
+      ${card.doubleSided ? `<span class="badge br">双面</span>` : ""}
+      ${state.pending && isPending(card) ? `<span class="badge pending">待核对</span>` : ""}
+    </button>
+    <h2>${esc(card.name)}</h2>
+    <div class="acts">
+      <button type="button" class="own ${st === "owned" ? "on" : ""}" data-toggle="owned" data-id="${card.id}" aria-pressed="${st === "owned"}" aria-label="${esc(card.name)} 标记已拥有">${state.cols === 4 ? "拥有" : "已拥有"}</button>
+      <button type="button" class="want ${st === "wanted" ? "on" : ""}" data-toggle="wanted" data-id="${card.id}" aria-pressed="${st === "wanted"}" aria-label="${esc(card.name)} 标记想要">想要</button>
+    </div>
+  </article>`;
+}
+function renderGrid(){
+  visibleCards = computeVisible();
+  const grid = $("#grid");
+  grid.className = "grid c" + state.cols;
+  $("#countLine").textContent = `当前筛选 ${visibleCards.length} 张` +
+    (state.group !== "all" ? ` · ${state.group}` : "") +
+    (state.pending ? " · 只看待核对" : "") +
+    (visibleCards.length > state.limit ? `（先显示 ${state.limit} 张）` : "");
+  grid.innerHTML = visibleCards.length
+    ? visibleCards.slice(0, state.limit).map(tileHtml).join("")
+    : `<p style="grid-column:1/-1;text-align:center;color:var(--dim);padding:48px 0">这个筛选下没有卡，换个时期或清掉搜索词看看。</p>`;
+  watchImages(grid);
+  const more = $("#moreBtn");
+  if (visibleCards.length > state.limit) {
+    more.classList.remove("hidden");
+    more.textContent = `加载更多（已显示 ${Math.min(state.limit, visibleCards.length)} / ${visibleCards.length}）`;
+  } else more.classList.add("hidden");
+  renderBottomNav();
+}
+function renderBottomNav(){
+  const gs = groups();
+  const items = [{ name: "all", label: "全部专辑/活动", total: gs.reduce((n, g) => n + g.total, 0), owned: gs.reduce((n, g) => n + g.owned, 0) },
+    ...gs.map((g) => ({ name: g.name, label: g.name, total: g.total, owned: g.owned }))];
+  const idx = items.findIndex((i) => i.name === state.group);
+  const prev = idx > 0 ? items[idx - 1] : null;
+  const next = idx >= 0 && idx < items.length - 1 ? items[idx + 1] : null;
+  const nav = $("#bottomNav");
+  nav.innerHTML = `
+    <div class="top"><span>当前索引：<b style="color:var(--text)">${esc(idx >= 0 ? items[idx].label : state.group)}</b>
+      ${idx >= 0 ? `（第 ${idx + 1} / ${items.length} 个）` : ""}</span>
+      <select id="navSel" aria-label="选择要跳转的专辑活动索引">
+        ${items.map((i) => `<option value="${esc(i.name)}" ${i.name === state.group ? "selected" : ""}>${esc(i.label)}（已拥有 ${i.owned}/${i.total}）</option>`).join("")}
+      </select></div>
+    <div class="pair">
+      <button type="button" id="navPrev" ${prev ? "" : "disabled"}><small>← 上一个索引</small><span>${prev ? esc(prev.label) : "已经是第一个"}</span></button>
+      <button type="button" id="navNext" ${next ? "" : "disabled"}><small>下一个索引 →</small><span>${next ? esc(next.label) : "已经是最后一个"}</span></button>
+    </div>`;
+  const jump = (name) => { state.group = name; resetLimit(); renderAll();
+    requestAnimationFrame(() => $("#listTop").scrollIntoView({ behavior: "smooth" })); };
+  $("#navSel").addEventListener("change", (e) => jump(e.target.value));
+  if (prev) $("#navPrev").addEventListener("click", () => jump(prev.name));
+  if (next) $("#navNext").addEventListener("click", () => jump(next.name));
+}
+function renderTemplates(){
+  const box = $("#tplGrid");
+  box.innerHTML = DATA.templates.map((t, i) => `
+    <button type="button" class="tpl" data-tpl="${i}" aria-label="查看参考图鉴 ${esc(t.title)}">
+      <img data-enc="${esc(t.image.path)}" data-mime="${esc(t.image.mime)}" alt="${esc(t.title)}">
+      <span>${esc(t.title)}${t.clean ? ` <small style="background:#fff3d6;color:var(--gold);border-radius:999px;padding:2px 6px;font-size:10px">干净版</small>` : ""}</span>
+    </button>`).join("");
+  watchImages(box);
+}
+function renderAll(){ renderStats(); renderChips(); renderIndex(); renderGrid(); }
+
+/* ---------- 详情 ---------- */
+let detailCard = null, detailSide = "front";
+function openDetail(card){
+  detailCard = card; detailSide = "front";
+  renderDetail();
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeDetail(){ $("#modal").classList.remove("open"); document.body.style.overflow = ""; detailCard = null; }
+function renderDetail(){
+  const card = detailCard; if (!card) return;
+  const st = statusOf(card);
+  const imgRef = detailSide === "front" ? card.front : card.back;
+  const rows = [
+    ["时期", ERA_LABEL[card.era]], ["索引", card.group], ["种类", card.itemKind], ["类型", card.cardType],
+    ["渠道", card.channel], ["版本备注", card.versionNote], ["发行", card.releaseDate],
+    ["见过价", card.priceText], ["双面卡", card.doubleSided ? "是（正反面都是卡面）" : ""],
+    ["备注", card.notes],
+  ].filter(([, v]) => v);
+  $("#sheet").innerHTML = `
+    <div class="head"><h2>${esc(card.name)}</h2><button type="button" class="close" id="detailClose">关闭</button></div>
+    <div class="big">${imgRef
+      ? `<img id="detailImg" alt="${esc(card.name)} ${detailSide === "front" ? "正面" : "背面"}">`
+      : `<div class="empty">${detailSide === "front" ? "待补卡图" : "暂无背面图"}</div>`}</div>
+    <div class="side-row">
+      <button type="button" id="sideFront" class="${detailSide === "front" ? "on" : ""}">正面</button>
+      <button type="button" id="sideBack" class="${detailSide === "back" ? "on" : ""}">背面${card.doubleSided ? " · 双面" : ""}</button>
+    </div>
+    ${imgRef ? `<button type="button" class="dl" id="detailDownload">下载${detailSide === "front" ? "正面" : "背面"}原图</button>` : ""}
+    <div class="status-row">
+      ${["owned", "wanted", "not_owned", "unmarked"].map((s) =>
+        `<button type="button" data-status="${s}" class="${st === s ? (s === "owned" ? "on-own" : s === "wanted" ? "on-want" : "on-other") : ""}" aria-pressed="${st === s}">${STATUS_LABEL[s]}</button>`).join("")}
+    </div>
+    <div class="info">
+      ${rows.map(([k, v]) => `<div class="r"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}
+      ${card.sourceUrl ? `<div class="r"><span class="k">来源</span><span class="v"><a href="${esc(card.sourceUrl)}" target="_blank" rel="noopener">${esc(card.sourceLabel || card.sourceUrl)}</a></span></div>` : ""}
+    </div>`;
+  $("#detailClose").addEventListener("click", closeDetail);
+  $("#sideFront").addEventListener("click", () => { detailSide = "front"; renderDetail(); });
+  $("#sideBack").addEventListener("click", () => { detailSide = "back"; renderDetail(); });
+  if (imgRef) {
+    imageUrl(imgRef.path, imgRef.mime).then((u) => { const el = $("#detailImg"); if (el) el.src = u; }).catch(() => {});
+    $("#detailDownload").addEventListener("click", async () => {
+      const u = await imageUrl(imgRef.path, imgRef.mime);
+      const a = document.createElement("a");
+      a.href = u; a.download = `${card.name}-${detailSide === "front" ? "正面" : "背面"}.jpg`;
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  document.querySelectorAll("#sheet [data-status]").forEach((b) =>
+    b.addEventListener("click", () => setMark(card, b.dataset.status, true)));
+}
+function setMark(card, status, refreshDetail){
+  if (status === "unmarked") delete marks[card.seedKey]; else marks[card.seedKey] = status;
+  saveMarks();
+  renderStats(); renderChips(); renderIndex(); renderGrid();
+  if (refreshDetail && detailCard) renderDetail();
+}
+function openTemplate(t){
+  $("#sheet").innerHTML = `
+    <div class="head"><h2>${esc(t.title)}</h2><button type="button" class="close" id="detailClose">关闭</button></div>
+    <div class="tpl-view" style="margin-top:16px"><img id="tplImg" alt="${esc(t.title)}"></div>`;
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#detailClose").addEventListener("click", closeDetail);
+  imageUrl(t.image.path, t.image.mime).then((u) => { const el = $("#tplImg"); if (el) el.src = u; }).catch(() => {});
+}
+
+/* ---------- 初始化 ---------- */
+function initApp(){
+  if (DATA.doll) imageUrl(DATA.doll.path, DATA.doll.mime).then((u) => { $("#dollImg").src = u; }).catch(() => {});
+  $("#genLine").textContent = `图鉴数据更新于 ${DATA.generatedAt} · 共 ${DATA.cards.length} 张`;
+  const kinds = [...new Set(DATA.cards.map((c) => c.itemKind))];
+  $("#kindSel").innerHTML = `<option value="all">全部种类</option>` + kinds.map((k) => `<option>${esc(k)}</option>`).join("");
+  const types = [...new Set(DATA.cards.map((c) => c.cardType))].sort((a, b) => a.localeCompare(b, "zh"));
+  $("#typeSel").innerHTML = `<option value="all">全部类型</option>` + types.map((t) => `<option>${esc(t)}</option>`).join("");
+  renderTemplates();
+  renderAll();
+}
+$("#search").addEventListener("input", (e) => { state.search = e.target.value; resetLimit(); renderGrid(); });
+$("#sortTime").addEventListener("click", () => { state.sort = "time"; resetLimit(); renderChips(); renderGrid(); });
+$("#sortRecent").addEventListener("click", () => { state.sort = "recent"; resetLimit(); renderChips(); renderGrid(); });
+document.querySelectorAll("#colSeg button").forEach((b) => b.addEventListener("click", () => {
+  state.cols = Number(b.dataset.cols);
+  try { localStorage.setItem(COLS_KEY, String(state.cols)); } catch {}
+  renderChips(); renderGrid();
+}));
+$("#kindSel").addEventListener("change", (e) => { state.kind = e.target.value; resetLimit(); renderChips(); renderGrid(); });
+$("#typeSel").addEventListener("change", (e) => { state.type = e.target.value; resetLimit(); renderChips(); renderGrid(); });
+$("#photoSel").addEventListener("change", (e) => { state.photo = e.target.value; resetLimit(); renderChips(); renderGrid(); });
+$("#pendingChip").addEventListener("click", () => { state.pending = !state.pending; resetLimit(); renderChips(); renderGrid(); });
+$("#moreBtn").addEventListener("click", () => { state.limit += 240; renderGrid(); });
+$("#grid").addEventListener("click", (e) => {
+  const toggle = e.target.closest("[data-toggle]");
+  if (toggle) {
+    const card = DATA.cards.find((c) => c.id === Number(toggle.dataset.id));
+    if (card) setMark(card, statusOf(card) === toggle.dataset.toggle ? "unmarked" : toggle.dataset.toggle, false);
+    return;
+  }
+  const open = e.target.closest("[data-open]");
+  if (open) {
+    const card = DATA.cards.find((c) => c.id === Number(open.dataset.open));
+    if (card) openDetail(card);
+  }
+});
+$("#tplGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tpl]");
+  if (b) openTemplate(DATA.templates[Number(b.dataset.tpl)]);
+});
+$("#modal").addEventListener("click", (e) => { if (e.target === $("#modal")) closeDetail(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+$("#copyWishlist").addEventListener("click", async () => {
+  const wanted = DATA.cards.filter((c) => statusOf(c) === "wanted");
+  if (!wanted.length) { notice("还没有标「想要」的卡，先点开一张卡标记一下"); return; }
+  const text = ["【收】刘昇彦小卡", ...wanted.map((c) =>
+    `- ${ERA_LABEL[c.era]} ${c.album ? c.album + " " : ""}${c.name}${c.channel ? `（${c.channel}）` : ""}${c.priceText ? ` 见过价 ${c.priceText}` : ""}`)].join("\n");
+  try { await navigator.clipboard.writeText(text); notice(`已复制 ${wanted.length} 张想要的卡，可以直接发收卡帖`); }
+  catch { notice("复制失败，浏览器没给剪贴板权限"); }
+});
+$("#exportMarks").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ app: "seungeon-catalog", exportedAt: new Date().toISOString(), marks }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "刘昇彦图鉴-我的标记.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  notice("标记已导出，换设备时用「导入标记」恢复");
+});
+$("#importMarksBtn").addEventListener("click", () => $("#importMarks").click());
+$("#importMarks").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = parsed.marks || parsed;
+    let n = 0;
+    for (const [k, v] of Object.entries(incoming)) {
+      if (["owned", "wanted", "not_owned"].includes(v)) { marks[k] = v; n += 1; }
+    }
+    saveMarks(); renderAll();
+    notice(`已导入 ${n} 条标记`);
+  } catch { notice("导入失败，这个文件读不出来"); }
+  e.target.value = "";
+});
+$("#lockAgain").addEventListener("click", () => {
+  sessionStorage.removeItem("seungeon-catalog-pw");
+  location.reload();
+});
+const savedPw = sessionStorage.getItem("seungeon-catalog-pw");
+if (savedPw) unlock(savedPw).catch(() => sessionStorage.removeItem("seungeon-catalog-pw"));
+</script>
+</body>
+</html>
