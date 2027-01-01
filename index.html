@@ -271,12 +271,14 @@ function imageUrl(path, mime){
   }
   return urlCache.get(path);
 }
+function thumbPath(p){ return p && p.startsWith("img/") ? "thumb/" + p.slice(4) : p; }
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue;
     const img = e.target;
     io.unobserve(img);
-    imageUrl(img.dataset.enc, img.dataset.mime).then((u) => { img.src = u; }).catch(() => {});
+    imageUrl(img.dataset.enc, img.dataset.mime).then((u) => { img.src = u; })
+      .catch(() => { if (img.dataset.full) imageUrl(img.dataset.full, img.dataset.fullMime || img.dataset.mime).then((u) => { img.src = u; }).catch(() => {}); });
   }
 }, { rootMargin: "600px" });
 function watchImages(root){ root.querySelectorAll("img[data-enc]").forEach((img) => io.observe(img)); }
@@ -441,7 +443,7 @@ function tileHtml(card){
   const phCls = card.landscape ? "ph land" : card.itemKind === "杯垫" ? "ph square" : "ph";
   const contain = card.landscape || card.itemKind !== "小卡" || card.name.includes("拍立得");
   const img = card.front
-    ? `<img data-enc="${esc(card.front.path)}" data-mime="${esc(card.front.mime)}" alt="${esc(card.name)} 卡面" class="${contain ? "contain" : ""}">`
+    ? `<img data-enc="${esc(thumbPath(card.front.path))}" data-full="${esc(card.front.path)}" data-full-mime="${esc(card.front.mime)}" data-mime="image/jpeg" width="${card.landscape ? 85 : 55}" height="${card.landscape ? 55 : card.itemKind === "杯垫" ? 55 : 85}" loading="lazy" decoding="async" alt="${esc(card.name)} 卡面" class="${contain ? "contain" : ""}">`
     : `<span class="empty">${esc(ERA_LABEL[card.era])}<span>待补卡图</span></span>`;
   return `<article class="tile">
     <button type="button" class="${phCls}" data-open="${card.id}" aria-label="查看 ${esc(card.name)}">
@@ -504,7 +506,7 @@ function renderTemplates(){
   const box = $("#tplGrid");
   box.innerHTML = DATA.templates.map((t, i) => `
     <button type="button" class="tpl" data-tpl="${i}" aria-label="查看参考图鉴 ${esc(t.title)}">
-      <img data-enc="${esc(t.image.path)}" data-mime="${esc(t.image.mime)}" alt="${esc(t.title)}">
+      <img data-enc="${esc(thumbPath(t.image.path))}" data-full="${esc(t.image.path)}" data-full-mime="${esc(t.image.mime)}" data-mime="image/jpeg" width="480" height="640" loading="lazy" decoding="async" alt="${esc(t.title)}">
       <span>${esc(t.title)}${t.clean ? ` <small style="background:#fff3d6;color:var(--gold);border-radius:999px;padding:2px 6px;font-size:10px">干净版</small>` : ""}</span>
     </button>`).join("");
   watchImages(box);
